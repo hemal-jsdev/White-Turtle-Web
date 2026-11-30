@@ -10,7 +10,7 @@ Open `index.html` in any modern browser. No server is needed.
 
 | File | Page |
 |---|---|
-| `index.html` | Welcome page: "Welcome to White Turtle" in the middle of the screen, with a fade-and-rise animation when the page opens |
+| `index.html` | Welcome page: "Welcome to White Turtle" in the middle of the screen, with a fade-and-rise animation when the page opens, followed by the italic tagline "Calm, simple websites." |
 
 ## Structure
 

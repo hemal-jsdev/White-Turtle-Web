@@ -14,6 +14,7 @@
   --line-height-base: 1.6;
   --line-height-heading: 1.15;
   --font-size-display: clamp(2rem, 1.25rem + 4vw, 4rem);
+  --font-size-lead: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
 
   /* Spacing */
   --space-1: 4px;
@@ -90,6 +91,16 @@ body {
   animation: welcome-rise var(--duration-slow) var(--ease-out) both;
 }
 
+/* The delay matches the title animation so the tagline appears right after it */
+.welcome__tagline {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-lead);
+  font-style: italic;
+  color: var(--color-text-muted);
+  text-wrap: balance;
+  animation: welcome-rise var(--duration-slow) var(--ease-out) var(--duration-slow) both;
+}
+
 @keyframes welcome-rise {
   from {
     opacity: 0;
@@ -116,5 +127,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .welcome__title {
     animation: welcome-fade var(--duration-base) ease-out both;
+  }
+
+  .welcome__tagline {
+    animation: welcome-fade var(--duration-base) ease-out var(--duration-base) both;
   }
 }
