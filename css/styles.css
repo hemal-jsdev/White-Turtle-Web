@@ -15,6 +15,7 @@
   --line-height-heading: 1.15;
   --font-size-display: clamp(2rem, 1.25rem + 4vw, 4rem);
   --font-size-lead: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --font-size-small: 0.875rem;
 
   /* Spacing */
   --space-1: 4px;
@@ -47,7 +48,12 @@
   box-sizing: border-box;
 }
 
+/* Column layout keeps the footer at the bottom of the screen, in normal flow so it never overlaps the content */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   font-family: var(--font-family);
   font-size: var(--font-size-base);
@@ -74,8 +80,7 @@ body {
 .welcome {
   display: grid;
   place-items: center;
-  min-height: 100vh;
-  min-height: 100dvh;
+  flex: 1 0 auto;
   padding-block: var(--space-7);
   text-align: center;
 }
@@ -121,6 +126,19 @@ body {
   to {
     opacity: 1;
   }
+}
+
+/* Site footer */
+
+.site-footer {
+  padding-block: var(--space-5);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.site-footer__copyright {
+  margin: 0;
 }
 
 /* Keep a gentle fade but drop the movement */
