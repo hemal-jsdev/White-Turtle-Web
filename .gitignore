@@ -1,0 +1,9 @@
+# Briefs that n8n writes for the agent (never committed)
+.agent-briefs/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
