@@ -1,0 +1,120 @@
+:root {
+  /* Colors */
+  --color-primary: #0f6b73;
+  --color-primary-dark: #0b3d43;
+  --color-accent: #e8b04a;
+  --color-bg: #ffffff;
+  --color-surface: #f4f7f8;
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem;
+  --line-height-base: 1.6;
+  --line-height-heading: 1.15;
+  --font-size-display: clamp(2rem, 1.25rem + 4vw, 4rem);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Corners */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Layout */
+  --container-max: 1100px;
+
+  /* Motion */
+  --duration-slow: 800ms;
+  --duration-base: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--space-5);
+  }
+}
+
+/* Welcome page */
+
+.welcome {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-block: var(--space-7);
+  text-align: center;
+}
+
+.welcome__title {
+  margin: 0;
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-heading);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  animation: welcome-rise var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-5)) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes welcome-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Keep a gentle fade but drop the movement */
+@media (prefers-reduced-motion: reduce) {
+  .welcome__title {
+    animation: welcome-fade var(--duration-base) ease-out both;
+  }
+}
