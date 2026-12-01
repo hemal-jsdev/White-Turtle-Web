@@ -137,8 +137,31 @@ body {
   font-size: var(--font-size-small);
 }
 
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+
 .site-footer__copyright {
   margin: 0;
+}
+
+.site-footer__link {
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+}
+
+.site-footer__link:hover {
+  color: var(--color-primary-dark);
+}
+
+.site-footer__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 /* Keep a gentle fade but drop the movement */
