@@ -1,17 +1,9 @@
 # White-Turtle-Web
 
-The White Turtle website: a small, fast, accessible static site built with plain HTML, CSS and JavaScript. There is no build step.
+The White Turtle website. It has no pages yet: the first stories will build it.
 
-## Running the site
-
-Open `index.html` in any modern browser. No server is needed.
+Work is requested as Taiga user stories and delivered as pull requests by the White Turtle agent. `CLAUDE.md` holds the project's standards (stack, design system, accessibility, animation, performance and code style) and how the stack may change.
 
 ## Pages
 
-| File | Page |
-|---|---|
-| `index.html` | Welcome page: "Welcome to White Turtle" in the middle of the screen, with a fade-and-rise animation when the page opens, followed by the italic tagline "Calm, simple websites." A small centered footer at the bottom reads "© 2026 White Turtle", with a "Back to top" link next to it. |
-
-## Structure
-
-- `css/styles.css`: global styles and design tokens
+None yet.
