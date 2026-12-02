@@ -1,8 +1,34 @@
-# Briefs that n8n writes for the agent (never committed)
+# Briefs and browser-check screenshots that n8n and the agent write (never committed)
 .agent-briefs/
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+out/
+.next/
+.vite/
+*.tsbuildinfo
+
+# Test and tool output
+coverage/
+playwright-report/
+test-results/
+.eslintcache
+
+# Local environment files (commit only .env.example)
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Logs
+npm-debug.log*
 
 # Operating system files
 .DS_Store
