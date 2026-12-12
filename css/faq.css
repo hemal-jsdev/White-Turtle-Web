@@ -24,7 +24,6 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: box-shadow var(--duration-base) var(--ease-out);
 }
 
 .faq__item--open {
@@ -51,7 +50,6 @@
   background: none;
   border: 0;
   border-radius: var(--radius-md);
-  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .faq__question:hover {
@@ -113,8 +111,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq__item,
-  .faq__question,
   .faq__icon,
   .faq--enhanced .faq__answer {
     transition: none;
