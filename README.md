@@ -6,4 +6,4 @@ Work is requested as Taiga user stories and delivered as pull requests by the Wh
 
 ## Pages
 
-None yet.
+- **FAQ** (`faq.html`): six common questions in an accordion. Open `faq.html` directly in a browser; no server or build step is needed. Styles are in `css/styles.css` (design tokens, base) and `css/faq.css`; the accordion script is `js/faq.js`.

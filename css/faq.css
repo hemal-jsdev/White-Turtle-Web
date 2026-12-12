@@ -1,0 +1,122 @@
+.faq-page {
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.faq-page__inner {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.faq-page__intro {
+  margin-block: var(--space-3) var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.faq {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq__item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--duration-base) var(--ease-out);
+}
+
+.faq__item--open {
+  box-shadow: var(--shadow-md);
+}
+
+.faq__heading {
+  margin: 0;
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-4) var(--space-5);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.faq__question:hover {
+  color: var(--color-primary);
+}
+
+.faq__question:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.faq__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+/* Padding sits on the paragraph so a collapsed answer has zero height. */
+.faq__answer-text {
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+/* Without JavaScript every answer stays visible, so the icon would mislead. */
+.faq:not(.faq--enhanced) .faq__icon {
+  display: none;
+}
+
+.faq--enhanced .faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-base);
+}
+
+.faq--enhanced .faq__answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq--enhanced .faq__item--open .faq__answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.faq--enhanced .faq__item--open .faq__icon {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__item,
+  .faq__question,
+  .faq__icon,
+  .faq--enhanced .faq__answer {
+    transition: none;
+  }
+}
