@@ -10,6 +10,7 @@
     button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", function () {
       const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
       button.closest(".faq__item").classList.toggle("faq__item--open", open);
     });
   });
