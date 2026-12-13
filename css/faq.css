@@ -12,6 +12,26 @@
   color: var(--color-text-muted);
 }
 
+.faq-page__back {
+  margin-block-start: var(--space-6);
+}
+
+.faq-page__back-link {
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.faq-page__back-link:hover {
+  color: var(--color-primary-dark);
+}
+
+.faq-page__back-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .faq {
   display: grid;
   gap: var(--space-3);
