@@ -6,4 +6,4 @@ Work is requested as Taiga user stories and delivered as pull requests by the Wh
 
 ## Pages
 
-None yet.
+- `about.html`: the About us page, who White Turtle is and what it values.
