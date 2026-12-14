@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us | White Turtle</title>
+  <meta name="description" content="Send the White Turtle team a message. Tell us your name, email and what you need, and we will reply soon.">
+  <style>
+    :root {
+      --color-primary: #0f6b73;
+      --color-primary-dark: #0b3d43;
+      --color-accent: #e8b04a;
+      --color-bg: #ffffff;
+      --color-surface: #f4f7f8;
+      --color-text: #1f2933;
+      --color-text-muted: #52606d;
+      --color-error: #b42318;
+      --color-border: #7b8794;
+
+      --font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 96px;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+
+      --shadow-sm: 0 1px 2px rgba(15, 40, 45, 0.06), 0 1px 3px rgba(15, 40, 45, 0.08);
+      --shadow-md: 0 2px 4px rgba(15, 40, 45, 0.05), 0 6px 16px rgba(15, 40, 45, 0.1);
+      --shadow-lg: 0 4px 8px rgba(15, 40, 45, 0.06), 0 16px 40px rgba(15, 40, 45, 0.14);
+
+      --duration-fast: 150ms;
+      --duration-base: 250ms;
+      --duration-slow: 500ms;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-family);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-text);
+      background: var(--color-surface);
+    }
+
+    .page {
+      max-width: 1100px;
+      margin-inline: auto;
+      padding: var(--space-7) var(--space-4) var(--space-8);
+    }
+
+    .page__header {
+      max-width: 600px;
+      margin: 0 auto var(--space-6);
+    }
+
+    .page__title {
+      margin: 0 0 var(--space-3);
+      font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+      line-height: 1.2;
+      color: var(--color-primary-dark);
+    }
+
+    .page__intro {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+
+    .card {
+      max-width: 600px;
+      margin-inline: auto;
+      padding: var(--space-5);
+      background: var(--color-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form__note {
+      margin: 0 0 var(--space-5);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    .field {
+      margin-bottom: var(--space-5);
+    }
+
+    .field__label {
+      display: block;
+      margin-bottom: var(--space-2);
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    .field__required {
+      color: var(--color-error);
+    }
+
+    .field__input {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-3) var(--space-4);
+      font: inherit;
+      font-size: 1rem;
+      color: var(--color-text);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: border-color var(--duration-fast) var(--ease-out);
+    }
+
+    .field__input--multiline {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .field__input:hover {
+      border-color: var(--color-primary);
+    }
+
+    .field__input:focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 2px;
+      border-color: var(--color-primary);
+    }
+
+    .field__input[aria-invalid="true"] {
+      border-color: var(--color-error);
+      border-width: 2px;
+      padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px);
+    }
+
+    .field__error {
+      margin: var(--space-2) 0 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-error);
+      animation: rise var(--duration-base) var(--ease-out);
+    }
+
+    .field__error::before {
+      content: "\26A0\FE0E  ";
+    }
+
+    .field__error[hidden] {
+      display: none;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-3) var(--space-6);
+      font: inherit;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--color-primary);
+      border: 0;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+    }
+
+    .button:hover {
+      background: var(--color-primary-dark);
+    }
+
+    .button:active {
+      transform: scale(0.98);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid var(--color-primary-dark);
+      outline-offset: 3px;
+    }
+
+    .success {
+      margin: 0;
+      padding: var(--space-4);
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--color-primary-dark);
+      overflow-wrap: anywhere;
+      border-inline-start: 4px solid var(--color-accent);
+      animation: rise var(--duration-slow) var(--ease-out);
+    }
+
+    .success:focus {
+      outline: none;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding-inline: var(--space-5);
+      }
+
+      .card {
+        padding: var(--space-6);
+      }
+
+      .button {
+        width: auto;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .page {
+        padding-top: var(--space-8);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .field__error,
+      .success {
+        animation: fade var(--duration-fast) linear;
+      }
+
+      .button:active {
+        transform: none;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page__header">
+      <h1 class="page__title">Contact us</h1>
+      <p class="page__intro">Have a question or an idea? Send us a message and we will get back to you.</p>
+    </header>
+
+    <div class="card">
+      <form class="form" id="contact-form" novalidate>
+        <p class="form__note"><span class="field__required" aria-hidden="true">*</span> required</p>
+
+        <div class="field">
+          <label class="field__label" for="name">Name <span class="field__required" aria-hidden="true">*</span></label>
+          <input class="field__input" type="text" id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+          <p class="field__error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="email">Email <span class="field__required" aria-hidden="true">*</span></label>
+          <input class="field__input" type="email" id="email" name="email" autocomplete="email" maxlength="100" required aria-describedby="email-error">
+          <p class="field__error" id="email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="message">Message <span class="field__required" aria-hidden="true">*</span></label>
+          <textarea class="field__input field__input--multiline" id="message" name="message" rows="6" maxlength="2000" required aria-describedby="message-error"></textarea>
+          <p class="field__error" id="message-error" hidden></p>
+        </div>
+
+        <button class="button" type="submit">Send message</button>
+      </form>
+
+      <p class="success" id="success" role="status" tabindex="-1" hidden></p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+      var form = document.getElementById("contact-form");
+      var success = document.getElementById("success");
+      var fields = ["name", "email", "message"].map(function (id) {
+        return {
+          input: document.getElementById(id),
+          error: document.getElementById(id + "-error")
+        };
+      });
+
+      function getError(id, value) {
+        if (id === "name") {
+          return value ? "" : "Please enter your name.";
+        }
+        if (id === "message") {
+          return value ? "" : "Please enter a message.";
+        }
+        if (!value) {
+          return "Please enter your email address.";
+        }
+        return EMAIL_PATTERN.test(value) ? "" : "Please enter a valid email address.";
+      }
+
+      function showError(field, text) {
+        field.error.textContent = text;
+        field.error.hidden = !text;
+        if (text) {
+          field.input.setAttribute("aria-invalid", "true");
+        } else {
+          field.input.removeAttribute("aria-invalid");
+        }
+      }
+
+      function validateField(field) {
+        var text = getError(field.input.id, field.input.value.trim());
+        // Re-render only when the message changes so the entrance animation does not replay.
+        if (field.error.textContent !== text) {
+          showError(field, text);
+        }
+        return !text;
+      }
+
+      function showSuccess(name, email) {
+        success.textContent = "Thanks, " + name + "! We'll reply to " + email + " soon.";
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      }
+
+      fields.forEach(function (field) {
+        field.input.addEventListener("blur", function () {
+          validateField(field);
+        });
+        field.input.addEventListener("input", function () {
+          if (field.input.hasAttribute("aria-invalid")) {
+            validateField(field);
+          }
+        });
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var invalid = fields.filter(function (field) {
+          return !validateField(field);
+        });
+        if (invalid.length) {
+          invalid[0].input.focus();
+          return;
+        }
+        showSuccess(fields[0].input.value.trim(), fields[1].input.value.trim());
+      });
+    })();
+  </script>
+</body>
+</html>

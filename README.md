@@ -6,4 +6,4 @@ Work is requested as Taiga user stories and delivered as pull requests by the Wh
 
 ## Pages
 
-None yet.
+- `contact.html`: contact page with a validated form (checked in the browser; nothing is sent).
