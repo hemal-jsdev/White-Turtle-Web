@@ -1,0 +1,52 @@
+# Checks every pull request and every push to main. The White Turtle agent's code review waits for these
+# checks and sends any failure the change caused back to the agent to fix.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  html:
+    name: HTML is valid
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate every page (html-validate, recommended rules)
+        run: |
+          mapfile -t pages < <(git ls-files '*.html')
+          if [ "${#pages[@]}" -eq 0 ]; then
+            echo "No pages yet."
+            exit 0
+          fi
+          npx --yes html-validate@11.29.0 "${pages[@]}"
+
+  conventions:
+    name: Pages follow the site conventions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every page sets the brand theme colour for mobile browsers
+        run: |
+          status=0
+          while IFS= read -r page; do
+            # The <meta> tags of the page, one per line, whatever the attribute order or line breaks.
+            if ! tr '\n' ' ' < "$page" | grep -Eio '<meta[^>]*>' | grep -i 'name="theme-color"' | grep -qi 'content="#0f6b73"'; then
+              echo "::error file=$page::$page has no <meta name=\"theme-color\" content=\"#0f6b73\"> in its <head>. Phones colour the browser bar with it; use the brand teal (--color-primary)."
+              status=1
+            fi
+          done < <(git ls-files '*.html')
+          exit "$status"
