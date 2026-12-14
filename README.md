@@ -15,4 +15,4 @@ The agent's code review waits for CI, and a check that the change broke is sent 
 
 ## Pages
 
-None yet.
+- `contact.html`: contact page with a validated form (checked in the browser; nothing is sent).
