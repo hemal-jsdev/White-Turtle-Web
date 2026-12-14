@@ -124,7 +124,6 @@
       background: var(--color-bg);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
-      transition: border-color var(--duration-fast) var(--ease-out);
     }
 
     .field__input--multiline {
@@ -160,6 +159,16 @@
       content: "\26A0\FE0E  ";
     }
 
+    .form__announcer {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     .field__error[hidden] {
       display: none;
     }
@@ -173,7 +182,7 @@
       padding: var(--space-3) var(--space-6);
       font: inherit;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--color-bg);
       background: var(--color-primary);
       border: 0;
       border-radius: var(--radius-md);
@@ -290,6 +299,8 @@
           <p class="field__error" id="message-error" hidden></p>
         </div>
 
+        <p class="form__announcer" id="announcer" aria-live="polite"></p>
+
         <button class="button" type="submit">Send message</button>
       </form>
 
@@ -299,10 +310,11 @@
 
   <script>
     (function () {
-      var EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
-      var form = document.getElementById("contact-form");
-      var success = document.getElementById("success");
-      var fields = ["name", "email", "message"].map(function (id) {
+      const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+      const form = document.getElementById("contact-form");
+      const success = document.getElementById("success");
+      const announcer = document.getElementById("announcer");
+      const fields =["name", "email", "message"].map(function (id) {
         return {
           input: document.getElementById(id),
           error: document.getElementById(id + "-error")
@@ -326,14 +338,17 @@
         field.error.textContent = text;
         field.error.hidden = !text;
         if (text) {
+          // The error paragraphs are toggled with hidden, so a separate live region announces them.
+          announcer.textContent = text;
           field.input.setAttribute("aria-invalid", "true");
         } else {
+          announcer.textContent = "";
           field.input.removeAttribute("aria-invalid");
         }
       }
 
       function validateField(field) {
-        var text = getError(field.input.id, field.input.value.trim());
+        const text = getError(field.input.id, field.input.value.trim());
         // Re-render only when the message changes so the entrance animation does not replay.
         if (field.error.textContent !== text) {
           showError(field, text);
@@ -361,7 +376,7 @@
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
-        var invalid = fields.filter(function (field) {
+        const invalid =fields.filter(function (field) {
           return !validateField(field);
         });
         if (invalid.length) {
