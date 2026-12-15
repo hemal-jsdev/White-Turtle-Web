@@ -16,3 +16,7 @@ The agent's code review waits for CI, and a check that the change broke is sent 
 ## Pages
 
 None yet.
+
+## Reports
+
+Build tools write generated report files into the `reports/` folder at the project root. These files are machine output, so Git ignores them through `.gitignore` and they must not be committed.
