@@ -47,7 +47,7 @@
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  animation: sign-in-enter var(--duration-slow) var(--ease-out) both;
+  animation: sign-in-enter var(--duration-base) var(--ease-out) both;
 }
 
 .sign-in__title {
@@ -167,14 +167,17 @@
   display: inline-block;
   padding-block: var(--space-1);
   color: var(--color-primary);
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 
 .link:hover {
   color: var(--color-primary-dark);
+  text-decoration: underline;
 }
 
 .link:focus-visible {
+  text-decoration: underline;
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
