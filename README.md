@@ -1,6 +1,6 @@
 # White-Turtle-Web
 
-The White Turtle website. It has no pages yet: the first stories will build it.
+The White Turtle website. It is a static site: plain HTML, CSS and JavaScript, with no build step.
 
 Work is requested as Taiga user stories and delivered as pull requests by the White Turtle agent. `CLAUDE.md` holds the project's standards (stack, design system, accessibility, animation, performance and code style) and how the stack may change.
 
@@ -15,4 +15,4 @@ The agent's code review waits for CI, and a check that the change broke is sent 
 
 ## Pages
 
-None yet.
+- `sign-in.html`: the Kosal ERP Sign in screen (brand panel, sign-in card, language switch). Open it directly in a browser. Sign in is not connected to a back end yet, and "Forgot password?" is a placeholder link until its own ticket exists.

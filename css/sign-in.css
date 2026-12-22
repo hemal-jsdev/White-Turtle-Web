@@ -1,0 +1,331 @@
+.sign-in {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Brand panel: a compact top band on small screens */
+.sign-in__brand {
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-primary-dark);
+  color: var(--color-on-dark);
+}
+
+.sign-in__brand-name {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.sign-in__tagline {
+  margin: var(--space-2) 0 0;
+  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.625rem);
+  line-height: 1.2;
+  color: var(--color-on-dark-muted);
+}
+
+.sign-in__tagline-line {
+  display: block;
+}
+
+.sign-in__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+  background: var(--color-surface);
+}
+
+.sign-in__card {
+  inline-size: 100%;
+  max-inline-size: 37.5rem;
+  padding: var(--space-5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  animation: sign-in-enter var(--duration-slow) var(--ease-out) both;
+}
+
+.sign-in__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.sign-in__subtitle {
+  margin: var(--space-2) 0 var(--space-6);
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+}
+
+.field {
+  margin-block-end: var(--space-5);
+}
+
+.field__label {
+  display: block;
+  margin-block-end: var(--space-2);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__input {
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.field__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.field__input:hover {
+  border-color: var(--color-text-muted);
+}
+
+.field__input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+
+.field__input--has-toggle {
+  padding-inline-end: 3.5rem;
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.field__toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-block: auto;
+  padding: 0;
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.field__toggle:hover {
+  color: var(--color-primary-dark);
+}
+
+.field__toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 0;
+}
+
+.field__eye-slash {
+  display: none;
+}
+
+.field__toggle[aria-pressed="true"] .field__eye-slash {
+  display: block;
+}
+
+.field__error {
+  margin: var(--space-2) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-error);
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.sign-in__forgot {
+  margin: calc(var(--space-2) * -1) 0 var(--space-5);
+  text-align: end;
+}
+
+.link {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--color-primary-dark);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.button {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 4rem;
+  padding: var(--space-3) var(--space-5);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-on-dark);
+  background: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--color-primary-dark);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.sign-in__status {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-primary-dark);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.sign-in__status:empty {
+  display: none;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-text-muted);
+}
+
+.language__legend {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.language__option {
+  min-block-size: 2.75rem;
+  padding: 0 var(--space-2);
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.language__option:hover {
+  color: var(--color-primary-dark);
+}
+
+.language__option[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.language__option:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 0;
+}
+
+@keyframes sign-in-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+
+@media (min-width: 640px) {
+  .sign-in__brand {
+    padding: var(--space-6) var(--space-7);
+  }
+
+  .sign-in__main {
+    padding: var(--space-7) var(--space-6);
+  }
+
+  .sign-in__card {
+    padding: var(--space-7);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sign-in {
+    flex-direction: row;
+  }
+
+  .sign-in__brand {
+    flex: 0 0 36%;
+    padding: calc(var(--space-8) + var(--space-3)) var(--space-8) var(--space-8) 3.75rem;
+  }
+
+  .sign-in__tagline {
+    margin-block-start: var(--space-5);
+  }
+
+  .sign-in__main {
+    padding-block: var(--space-8);
+  }
+
+  .sign-in__card {
+    padding: 3.75rem 3.75rem var(--space-5);
+  }
+
+  .sign-in__subtitle {
+    margin-block-start: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-in__card {
+    animation: none;
+  }
+
+  .button,
+  .field__input {
+    transition: none;
+  }
+
+  .button:active {
+    transform: none;
+  }
+}

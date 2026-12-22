@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f6b73">
+    <meta name="description" content="Sign in to Kosal ERP with your registered mobile number to manage orders, stock and dispatch.">
+    <title>Sign in – Kosal ERP</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sign-in.css">
+    <script src="js/sign-in.js" defer></script>
+  </head>
+  <body>
+    <div class="sign-in">
+      <header class="sign-in__brand">
+        <p class="sign-in__brand-name">Kosal ERP</p>
+        <p class="sign-in__tagline">
+          <span class="sign-in__tagline-line">One place for orders,</span>
+          <span class="sign-in__tagline-line">stock and dispatch</span>
+        </p>
+      </header>
+
+      <main class="sign-in__main">
+        <div class="sign-in__card">
+          <h1 class="sign-in__title">Sign in</h1>
+          <p class="sign-in__subtitle">Use your registered mobile number</p>
+
+          <form class="sign-in__form" novalidate>
+            <div class="field">
+              <label class="field__label" for="mobile">Mobile number</label>
+              <div class="field__control">
+                <input class="field__input" id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="username" placeholder="+91 98765 43210" aria-describedby="mobile-error" required>
+              </div>
+              <p class="field__error" id="mobile-error"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="password">Password</label>
+              <div class="field__control">
+                <input class="field__input field__input--has-toggle" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error" required>
+                <button class="field__toggle" type="button" aria-controls="password" aria-pressed="false" aria-label="Show password">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path class="field__eye-slash" d="M3 3l18 18"></path>
+                  </svg>
+                </button>
+              </div>
+              <p class="field__error" id="password-error"></p>
+            </div>
+
+            <p class="sign-in__forgot"><a class="link" href="#">Forgot password?</a></p>
+
+            <button class="button" type="submit">Sign in</button>
+            <p class="sign-in__status" role="status"></p>
+          </form>
+
+          <fieldset class="language">
+            <legend class="language__legend">Language</legend>
+            <button class="language__option" type="button" lang="en" aria-pressed="true">English</button>
+            <span aria-hidden="true">|</span>
+            <button class="language__option" type="button" lang="hi" aria-pressed="false">हिन्दी</button>
+          </fieldset>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
