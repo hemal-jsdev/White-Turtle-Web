@@ -1,0 +1,90 @@
+/* Design tokens and base styles shared by every page. */
+:root {
+  /* Brand */
+  --color-primary: #0f6b73;
+  --color-primary-dark: #0b3d43;
+  --color-accent: #e8b04a;
+  --color-bg: #ffffff;
+  --color-surface: #f4f7f8;
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+
+  /* Kosal ERP palette (from the Sign in design) */
+  --kosal-white: #ffffff;
+  --kosal-slate-50: #f8fafc;
+  --kosal-slate-100: #f1f5f9;
+  --kosal-slate-200: #e2e8f0;
+  --kosal-slate-300: #cbd5e1;
+  --kosal-slate-500: #64748b;
+  --kosal-slate-900: #0f172a;
+  --kosal-placeholder: #64738c;
+  --kosal-blue-500: #3b82f6;
+  --kosal-blue-600: #2563eb;
+  --kosal-blue-700: #1d4ed8;
+  --kosal-red-50: #fef2f2;
+  --kosal-red-700: #b91c1c;
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-kosal: "Inter", var(--font-sans);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Corners */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-kosal-xs: 7.5px;
+  --radius-kosal-sm: 8px;
+  --radius-kosal-md: 11.5px;
+  --radius-kosal-lg: 12px;
+  --radius-kosal-xl: 16px;
+  --radius-circle: 143.5px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 6%), 0 1px 1px rgb(15 23 42 / 4%);
+  --shadow-md: 0 4px 8px rgb(15 23 42 / 8%), 0 2px 4px rgb(15 23 42 / 5%);
+  --shadow-lg: 0 12px 24px rgb(15 23 42 / 10%), 0 4px 8px rgb(15 23 42 / 6%);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
