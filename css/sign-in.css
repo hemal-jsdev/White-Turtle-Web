@@ -37,12 +37,11 @@
   overflow: hidden;
   padding: var(--space-6) var(--space-5);
   color: var(--kosal-white);
-  background: linear-gradient(155deg, var(--kosal-blue-700) 0%, var(--kosal-blue-600) 55%, var(--kosal-blue-500) 100%);
+  background: linear-gradient(155deg, var(--kosal-blue-700) 0%, var(--kosal-blue-600) 70%);
 }
 
 .brand__circle {
   position: absolute;
-  border-radius: var(--radius-circle);
   pointer-events: none;
 }
 
@@ -59,6 +58,7 @@
   border-radius: 50%;
 }
 
+
 .brand__circle--inner {
   top: -3rem;
   left: 31.1rem;
@@ -73,7 +73,7 @@
   width: 25.9rem;
   height: 25.9rem;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--kosal-white) 8%, transparent);
+  background: color-mix(in srgb, var(--kosal-white) 5%, transparent);
 }
 
 .brand__logo,
@@ -114,7 +114,7 @@
 .brand__place {
   font-size: 0.75rem;
   font-weight: 400;
-  color: color-mix(in srgb, var(--kosal-white) 90%, transparent);
+  color: var(--kosal-white);
 }
 
 .brand__headline {
@@ -143,7 +143,7 @@
   padding: var(--space-3) var(--space-3);
   font-size: 0.9375rem;
   font-weight: 500;
-  background: color-mix(in srgb, var(--kosal-white) 10%, transparent);
+  background: color-mix(in srgb, var(--kosal-white) 7%, transparent);
   border-radius: var(--radius-kosal-lg);
 }
 
@@ -166,7 +166,7 @@
   display: none;
   margin: auto 0 0;
   font-size: 0.875rem;
-  color: color-mix(in srgb, var(--kosal-white) 90%, transparent);
+  color: var(--kosal-white);
 }
 
 /* ---------- Form panel ---------- */
@@ -227,7 +227,7 @@
 
 .panel__subtitle {
   margin: var(--space-1) 0 var(--space-5);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--kosal-slate-500);
 }
@@ -345,10 +345,15 @@
   gap: var(--space-2);
   margin: 0;
   padding: var(--space-3);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   border-radius: var(--radius-kosal-sm);
   animation: rise var(--duration-base) var(--ease-out) both;
+}
+
+.message .icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 .message--error {
@@ -393,10 +398,6 @@
 }
 
 .note {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: var(--space-2);
   margin: var(--space-4) 0 var(--space-6);
   font-size: 0.75rem;
   line-height: 1.5;
@@ -405,9 +406,11 @@
 }
 
 .note__icon {
+  display: inline-block;
   width: 1rem;
   height: 1rem;
-  margin-top: 0.125rem;
+  margin-inline-end: var(--space-2);
+  vertical-align: -0.2em;
 }
 
 .demo__title {
@@ -452,7 +455,7 @@
 .tile {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   width: 100%;
   min-width: 0;
   min-height: 3.625rem;
@@ -513,7 +516,7 @@
 }
 
 .tile__person {
-  font-size: 0.71875rem;
+  font-size: 0.6875rem;
   line-height: 1.4;
   color: var(--kosal-slate-500);
 }
@@ -618,7 +621,8 @@
   }
 
   .panel__inner {
-    padding-block: var(--space-5);
+    margin: 0 auto;
+    padding-block: 3.75rem var(--space-5);
   }
 }
 

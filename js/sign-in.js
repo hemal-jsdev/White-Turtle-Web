@@ -1,9 +1,9 @@
 (function () {
-  var DEMO_PASSWORD = "kosal123";
-  var SIGN_IN_DELAY_MS = 400;
-  var MOBILE_PATTERN = /^[6-9]\d{9}$/;
+  const DEMO_PASSWORD = "kosal123";
+  const SIGN_IN_DELAY_MS = 400;
+  const MOBILE_PATTERN = /^[6-9]\d{9}$/;
 
-  var DEMO_ACCOUNTS = {
+  const DEMO_ACCOUNTS = {
     "9000000001": "Admin / Director",
     "9000000021": "Plant Manager",
     "9000000014": "Sales",
@@ -14,16 +14,18 @@
     "9000000020": "Staff (attendance only)"
   };
 
-  var form = document.getElementById("sign-in-form");
-  var mobileInput = document.getElementById("mobile");
-  var mobileError = document.getElementById("mobile-error");
-  var passwordInput = document.getElementById("password");
-  var toggleButton = document.getElementById("toggle-password");
-  var toggleIcon = document.getElementById("toggle-password-icon");
-  var messageBox = document.getElementById("form-message");
-  var statusBox = document.getElementById("form-status");
-  var submitButton = document.getElementById("submit");
-  var tiles = document.querySelectorAll(".tile");
+  const form = document.getElementById("sign-in-form");
+  const mobileInput = document.getElementById("mobile");
+  const mobileError = document.getElementById("mobile-error");
+  const passwordInput = document.getElementById("password");
+  const toggleButton = document.getElementById("toggle-password");
+  const toggleIcon = document.getElementById("toggle-password-icon");
+  const messageBox = document.getElementById("form-message");
+  const statusBox = document.getElementById("form-status");
+  const submitButton = document.getElementById("submit");
+  const tiles = document.querySelectorAll(".tile");
+
+  let pendingSignIn = null;
 
   // Stand-in for the real sign-in call. Returns the demo role, or null when the details are wrong.
   function signIn(mobile, password) {
@@ -34,9 +36,9 @@
   }
 
   function showMessage(box, kind, iconId, text) {
-    var message = document.createElement("p");
-    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    const message = document.createElement("p");
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
 
     message.className = "message message--" + kind;
     icon.setAttribute("class", "icon");
@@ -63,7 +65,7 @@
   }
 
   function validateMobile() {
-    var valid = MOBILE_PATTERN.test(mobileInput.value);
+    const valid = MOBILE_PATTERN.test(mobileInput.value);
     setMobileError(!valid);
     return valid;
   }
@@ -72,8 +74,18 @@
     showMessage(statusBox, "success", "i-shield-check", "Signed in as " + role);
   }
 
+  function cancelPendingSignIn() {
+    if (pendingSignIn === null) {
+      return;
+    }
+    window.clearTimeout(pendingSignIn);
+    pendingSignIn = null;
+    submitButton.disabled = false;
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
+    cancelPendingSignIn();
     clearMessages();
 
     if (!validateMobile()) {
@@ -81,31 +93,31 @@
       return;
     }
 
-    var mobile = mobileInput.value;
-    var password = passwordInput.value;
+    const mobile = mobileInput.value;
+    const password = passwordInput.value;
 
     submitButton.disabled = true;
-    window.setTimeout(function () {
-      var role = signIn(mobile, password);
+    pendingSignIn = window.setTimeout(function () {
+      const role = signIn(mobile, password);
+      pendingSignIn = null;
       submitButton.disabled = false;
+      passwordInput.value = "";
 
       if (role) {
-        passwordInput.value = "";
         finishSignIn(role);
         return;
       }
 
-      passwordInput.value = "";
       showMessage(messageBox, "error", "i-warning", "Wrong mobile number or password");
       passwordInput.focus();
     }, SIGN_IN_DELAY_MS);
   }
 
   function handleTile(event) {
-    var tile = event.currentTarget;
-    var mobile = tile.getAttribute("data-mobile");
-    var role = signIn(mobile, DEMO_PASSWORD);
+    const mobile = event.currentTarget.getAttribute("data-mobile");
+    const role = signIn(mobile, DEMO_PASSWORD);
 
+    cancelPendingSignIn();
     clearMessages();
     mobileInput.value = mobile;
     passwordInput.value = "";
@@ -116,7 +128,7 @@
   }
 
   function handleToggle() {
-    var show = passwordInput.type === "password";
+    const show = passwordInput.type === "password";
     passwordInput.type = show ? "text" : "password";
     toggleButton.setAttribute("aria-pressed", String(show));
     toggleButton.setAttribute("aria-label", show ? "Hide password" : "Show password");
@@ -124,7 +136,7 @@
   }
 
   function handleMobileInput() {
-    var digits = mobileInput.value.replace(/\D/g, "");
+    const digits = mobileInput.value.replace(/\D/g, "");
     if (digits !== mobileInput.value) {
       mobileInput.value = digits;
     }
@@ -134,13 +146,19 @@
     }
   }
 
+  // Leaving the field flags it, except when focus moves to a demo tile: that tap fills the field,
+  // and an error appearing first would shift the tiles away from the pointer.
+  function handleMobileBlur(event) {
+    const next = event.relatedTarget;
+    if (next && next.closest(".tile")) {
+      return;
+    }
+    validateMobile();
+  }
+
   form.addEventListener("submit", handleSubmit);
   mobileInput.addEventListener("input", handleMobileInput);
-  mobileInput.addEventListener("blur", function () {
-    if (mobileInput.value !== "") {
-      validateMobile();
-    }
-  });
+  mobileInput.addEventListener("blur", handleMobileBlur);
   passwordInput.addEventListener("input", function () {
     messageBox.replaceChildren();
   });
