@@ -152,7 +152,7 @@
   padding: var(--space-3) var(--space-4);
   font-size: 0.9375rem;
   font-weight: 500;
-  background: color-mix(in srgb, var(--kosal-white) 14%, transparent);
+  background: color-mix(in srgb, var(--kosal-white) 10%, transparent);
   border-radius: var(--kosal-radius-xl);
 }
 
@@ -170,7 +170,7 @@
   display: none;
   margin-block-start: auto;
   font-size: 0.875rem;
-  color: var(--kosal-slate-100);
+  color: var(--kosal-white);
 }
 
 /* ---------- Form panel ---------- */
@@ -559,7 +559,7 @@
     block-size: 440px;
     inset-block-end: -260px;
     inset-inline-start: -60px;
-    background: color-mix(in srgb, var(--kosal-white) 8%, transparent);
+    background: color-mix(in srgb, var(--kosal-white) 6%, transparent);
     border: 0;
   }
 
