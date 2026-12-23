@@ -15,4 +15,4 @@ The agent's code review waits for CI, and a check that the change broke is sent 
 
 ## Pages
 
-None yet.
+- `sign-in.html`: the Kosal ERP Sign in screen (`css/sign-in.css`, `js/sign-in.js`). Sign-in is simulated in the browser: demo accounts use the password `kosal123`; any other combination shows "Wrong mobile number or password". Open the file directly in a browser to try it.
