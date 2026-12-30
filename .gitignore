@@ -1,0 +1,20 @@
+# Added by the White Turtle agent setup
+.agent-briefs/
+node_modules/
+dist/
+build/
+out/
+.next/
+.vite/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.eslintcache
+.env
+.env.local
+.env.*.local
+.env.production
+npm-debug.log*
+.DS_Store
+Thumbs.db
