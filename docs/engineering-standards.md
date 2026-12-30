@@ -9,7 +9,7 @@ The bar is production quality at the level of large consumer products: pixel-per
 
 ## Tech stack
 
-**No code yet.** The first story chooses the stack from "Changing the stack" below and records it here.
+Plain static HTML, CSS and a little vanilla JavaScript. There is no framework, build step, `package.json` or dependency, so there are no `lint`, `typecheck`, `test` or `build` scripts. Pages are verified with a browser check (layout, links, keyboard use, reduced motion and accessibility).
 
 ### Changing the stack
 
@@ -34,7 +34,15 @@ Rules for a stack change:
 
 ## Folder structure
 
-Follow the structure the project already has. New application code is organised by feature:
+Follow the structure the project already has. The static site is laid out like this:
+```
+/index.html          Home page
+/styles/tokens.css   Design tokens
+/styles/main.css     Global and component styles (BEM)
+/scripts/main.js     Progressive enhancement only; pages work without it
+/assets/             Favicon and other static files
+```
+If the project moves to an application stack, organise the new code by feature:
 ```
 /src/app/                 App shell: entry point, providers, routes, layout
 /src/pages/ or /src/app/  Screens (React Router pages, or Next.js routes)
@@ -50,7 +58,13 @@ Create a folder only when it is needed. One component per file, named in PascalC
 ## Design system
 
 - Use the project's existing design tokens (colours, type, spacing, radius, shadows, motion) and components. Never hard-code colours.
-- If the project has no tokens yet, the first story that builds interface defines them as CSS custom properties in one tokens file, and lists them here.
+- Tokens are CSS custom properties in `styles/tokens.css`. One light theme: calm, off-white, dark slate and deep teal-green.
+  - Colours: `--color-bg`, `--color-surface`, `--color-surface-soft`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-accent-strong`, `--color-accent-soft`, `--color-on-accent`, `--color-border`, `--color-footer-bg`, `--color-footer-text`, `--color-footer-muted`
+  - Type: `--font-sans` (system fonts only), `--font-size-sm` to `--font-size-3xl`, `--line-height-tight`, `--line-height-base`, `--font-weight-medium`, `--font-weight-semibold`, `--font-weight-bold`
+  - Spacing: `--space-1` to `--space-24` (the number is the multiple of 4px)
+  - Shape: `--radius-sm`, `--radius-lg`, `--radius-full`, `--shadow-sm`, `--shadow-lg`
+  - Motion: `--duration-fast`, `--duration-base`, `--duration-slow`, `--stagger`, `--ease-out`, `--rise-distance`
+- The favicon SVG repeats token colours, because it cannot read them.
 - Spacing on a 4px scale (4, 8, 12, 16, 24, 32, 48, 64, 96px). Type sizes scale with `clamp()`.
 - **Design source:** when a story comes with a mockup, Figma file or reference, match it pixel for pixel. Without one, follow the design system so every screen looks like a polished product.
 
