@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+
+  --color-bg: #f7f6f1;
+  --color-surface: #ffffff;
+  --color-surface-soft: #e7efeb;
+  --color-text: #1f2b33;
+  --color-text-muted: #4a5a64;
+  --color-accent: #0f5e54;
+  --color-accent-strong: #0a463e;
+  --color-accent-soft: #cfe2db;
+  --color-on-accent: #ffffff;
+  --color-border: #dedcd3;
+  --color-footer-bg: #1f2b33;
+  --color-footer-text: #f7f6f1;
+  --color-footer-muted: #c3cdd2;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --font-size-3xl: clamp(2.25rem, 1.55rem + 3.2vw, 4rem);
+  --line-height-tight: 1.1;
+  --line-height-base: 1.6;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --radius-sm: 0.5rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(31 43 51 / 6%), 0 4px 16px rgb(31 43 51 / 5%);
+  --shadow-lg: 0 16px 40px rgb(31 43 51 / 12%);
+
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --stagger: 60ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --rise-distance: 1.5rem;
+}
