@@ -170,6 +170,8 @@ a {
   scroll-margin-top: var(--header-offset);
 }
 
+/* The body takes focus after "Back to top", so that the next Tab starts from the top. */
+body:focus,
 .main:focus {
   outline: none;
 }
@@ -369,6 +371,7 @@ a {
 .footer__link {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-1);
   min-height: 2.75rem;
   overflow-wrap: anywhere;
   font-weight: var(--font-weight-medium);
@@ -377,6 +380,17 @@ a {
 
 .footer__link:hover {
   text-decoration-thickness: 2px;
+}
+
+.footer__icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .footer__copyright {
@@ -421,7 +435,12 @@ a {
   .footer__inner {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  /* Takes the free space, so the copyright and what follows sit on the right. */
+  .footer__copyright {
+    margin-inline-start: auto;
   }
 }
 
