@@ -47,6 +47,17 @@
     });
   }
 
+  // A jump to the top leaves focus in the footer, so the next Tab would not start from the top.
+  function setUpBackToTop() {
+    const { body } = document;
+
+    document.querySelector('.footer a[href="#top"]').addEventListener("click", () => {
+      body.setAttribute("tabindex", "-1");
+      body.focus({ preventScroll: true });
+      body.addEventListener("blur", () => body.removeAttribute("tabindex"), { once: true });
+    });
+  }
+
   function setUpCurrentSection() {
     const header = document.querySelector(".header");
     const links = [...document.querySelectorAll('.nav__link[href^="#"]')];
@@ -92,5 +103,6 @@
   setUpCurrentYear();
   setUpReveal();
   setUpAnchorJumps();
+  setUpBackToTop();
   setUpCurrentSection();
 })();

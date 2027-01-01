@@ -170,6 +170,7 @@ a {
   scroll-margin-top: var(--header-offset);
 }
 
+body:focus,
 .main:focus {
   outline: none;
 }
@@ -421,7 +422,12 @@ a {
   .footer__inner {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  /* Takes the free space, so the copyright and what follows sit on the right. */
+  .footer__copyright {
+    margin-inline-start: auto;
   }
 }
 
