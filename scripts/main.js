@@ -85,6 +85,11 @@
     update();
   }
 
+  function setUpCurrentYear() {
+    document.querySelector("[data-current-year]").textContent = new Date().getFullYear();
+  }
+
+  setUpCurrentYear();
   setUpReveal();
   setUpAnchorJumps();
   setUpCurrentSection();
